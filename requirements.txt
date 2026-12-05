@@ -1,0 +1,27 @@
+# Core Scientific & Image Processing
+numpy>=1.24.0
+pandas>=2.0.0
+pillow>=10.0.0
+opencv-python>=4.8.0
+scikit-image>=0.21.0
+
+# Classical ML & Evaluation
+scikit-learn>=1.3.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Deep Learning (PyTorch)
+torch>=2.1.0
+torchvision>=0.16.0
+
+# Web Demo & API (Upload UI + Simulated Camera)
+streamlit>=1.30.0
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.9
+
+# Utilities & Notebooks
+tqdm>=4.66.0
+pyyaml>=6.0.1
+jupyter>=1.0.0
+ipykernel>=6.25.0

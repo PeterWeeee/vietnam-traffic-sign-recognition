@@ -1,0 +1,97 @@
+# ==============================================================================
+# Python & Packaging
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ==============================================================================
+# Virtual Environments & Environment Variables
+# ==============================================================================
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# ==============================================================================
+# Jupyter Notebooks & Testing / Linters
+# ==============================================================================
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# ==============================================================================
+# Dataset & Archives (Do NOT commit large raw datasets or WinRAR archives)
+# ==============================================================================
+data/raw/
+data/processed/
+data/extracted/
+data/archive/
+data/archive*
+*.rar
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+# Keep dataset documentation tracked
+!data/README.md
+
+# ==============================================================================
+# Model Weights & Training Artifacts
+# ==============================================================================
+models/*.pt
+models/*.pth
+models/*.h5
+models/*.hdf5
+models/*.keras
+models/*.onnx
+models/*.tflite
+models/*.pkl
+models/*.joblib
+models/*.weights.h5
+*.ckpt
+logs/
+runs/
+outputs/
+*.log
+
+# ==============================================================================
+# IDE, OS & Temporary Files
+# ==============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
