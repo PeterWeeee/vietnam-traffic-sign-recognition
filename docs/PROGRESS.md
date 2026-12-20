@@ -8,7 +8,7 @@
 
 - **Ngày cập nhật gần nhất:** `2026-12-20`
 - **Giai đoạn hiện tại:** `Phase 1 — Chuẩn bị Dữ liệu` (**Đã xong `P1.1`, `P1.2`, `P1.3`**) → Còn **`P1.4`** (`Blayy23`) trước khi bước sang **`Phase 2`**.
-- **Tổng tiến độ Checklist (`docs/PLAN.md`):** `3 / 22` task đã hoàn thành & kiểm chứng thực tế (`P1.1`, `P1.2`, `P1.3`).
+- **Tổng tiến độ Checklist (`docs/PLAN.md`):** `3 / 23` task đã hoàn thành & kiểm chứng thực tế (`P1.1`, `P1.2`, `P1.3`).
 - **Kết quả thực tế đã kiểm chứng trong phiên này (`PeterWeeee`):**
   - **`P1.1` (`src/data/verify_raw.py`):** Đã sao chép dữ liệu đã giải nén từ `C:\ute\Digital Image Processing\archive` vào `data/raw/` (gitignored). Xác nhận đủ `3.216` ảnh `.jpg`, `3.216` tệp nhãn `.txt` (`3.191` có nhãn, `25` ảnh nền rỗng), `8.334` bounding box, `52` lớp khớp đủ 3 từ điển `classes*.txt`, `train_files.txt` (`2.552` ảnh) và `test_files.txt` (`639` ảnh) với `0` trùng lặp.
   - **`P1.2` (`src/data/eda.py`, `notebooks/01_eda_52_classes.ipynb`):**
@@ -30,10 +30,10 @@
 ## 2. Các Quyết định Kỹ thuật & Quản lý Đã Chốt (Locked Decisions)
 
 1. **Nguồn chân lý (Single Source of Truth):** `docs/YeuCau_DoAn_XuLyAnh.md` (5 trụ cột chấm điểm) và `docs/Nhom08_DeCuong_TieuLuan.md` (đề cương 8 chương, tối thiểu 40 trang, trích dẫn chuẩn IEEE).
-2. **Nhân sự Nhóm 08 (3 thành viên, phân công đồng đều 33.3% mỗi người):**
-   - `PeterWeeee` (`204446363+PeterWeeee@users.noreply.github.com`) — Nguyễn Trí Thái (`24110330`)
-   - `Blayy23` (`Blayy23@users.noreply.github.com` — *cần bổ sung `<id>+`*) — Nguyễn Tất Độ (`24110200`)
-   - `Lypfy` (`Lypfy@users.noreply.github.com` — *cần bổ sung `<id>+`*) — Nguyễn Thành Thắng (`24110332`)
+2. **Nhân sự Nhóm 08 (3 thành viên, phân công cân bằng cả khối lượng lẫn chiều sâu thuật toán DIP + ML/DL — cập nhật `2026-12-20`):**
+   - `PeterWeeee` (`204446363+PeterWeeee@users.noreply.github.com`) — Nguyễn Trí Thái (`24110330`): Data 52 lớp (`P1.1–P1.3`), DIP Phân đoạn/Hình học (`HSV + Morphology + Canny` ROI Detector + Temporal Smoothing — `P5.2`), PyTorch Dataset/Khung Train & `Custom CNN` (`P3.1`, `P3.2a`).
+   - `Blayy23` (`Blayy23@users.noreply.github.com` — *cần bổ sung `<id>+`*) — Nguyễn Tất Độ (`24110200`): Kiểm định split & ảnh mẫu (`P1.4`), `HOG + HSV + SVM` (`P2.3`), `ResNet18` + Ablation DIP (`P3.3`), Evaluation & Error Analysis (`P4.1–P4.3`).
+   - `Lypfy` (`Lypfy@users.noreply.github.com` — *cần bổ sung `<id>+`*) — Nguyễn Thành Thắng (`24110332`): DIP Nâng cao chất lượng (Denoise/Lab-CLAHE & Safe Augmentation — `P2.1`, `P2.2`), `MobileNetV2` (`P3.2b`), Inference Engine & Web Demo Upload + Camera giả lập (`P4.4`, `P5.1`, `P5.3`, `P5.4`).
 3. **Thông số chuẩn hóa ROI đã chốt (`P1.3`):** `seed=42`, `val_ratio=0.15` (tách ở mức `image_id` theo lớp hiếm nhất trong ảnh), `padding=8%`, `min_size=12px`. Toàn bộ 3 tập `train/val/test` đều có đủ `52/52` lớp.
 4. **Luật đặc thù bài toán biển báo:** Cấm dùng Horizontal Flip; không commit `data/raw/`, `data/processed/`, `models/*.pt|*.pth|*.joblib`; mọi số liệu trong `docs/EXPERIMENTS.md` và báo cáo phải lấy từ kết quả chạy thực tế.
 
@@ -50,13 +50,14 @@
 ## 4. Bước Tiếp Theo Cần Làm Ngay (Next Actions)
 
 - **Bước tiếp theo 1 (`P1.4` — `Blayy23`):** Viết và chạy `src/data/validate_splits.py` kiểm định chất lượng tập ROI (0 trùng `image_id`, không ảnh hỏng, kiểm tra phân bố lớp từng tập) và tạo thư mục ảnh mẫu nhẹ `web/sample_images/` (10–15 ảnh biển báo + 1–2 ảnh đường phố đại diện 5 nhóm QCVN).
-- **Bước tiếp theo 2 (`P2.1` & `P2.2` — `PeterWeeee`):** Cài môi trường `.venv` (`opencv-python`, `scikit-image`, `scikit-learn`, `torch`, `torchvision`), xây dựng `src/preprocessing.py` (Denoising + Lab-CLAHE + HSV/Morphology/Canny) và `src/augmentation.py` (Safe Augmentation không dùng Horizontal Flip).
+- **Bước tiếp theo 2 (`P2.1` & `P2.2` — `Lypfy`):** Cài môi trường `.venv` (`opencv-python`, `scikit-image`, `scikit-learn`, `torch`, `torchvision`), xây dựng `src/preprocessing.py` (Denoising + Lab-CLAHE + Gamma Correction, 4 mức `L0–L3`) và `src/augmentation.py` (Safe Augmentation không dùng Horizontal Flip).
+- **Bước tiếp theo 3 (song song, `P5.2` — `PeterWeeee`):** Xây dựng `src/roi_detector.py` (HSV Color Mask đỏ/xanh/vàng + Morphology Opening/Closing + Canny Edge/Contours + Temporal Smoothing) và xuất `fig2_1_color_spaces.png`, `fig2_3_canny_morphology.png`.
 
 ### Prompt gợi ý để dán vào Phiên Chat Tiếp Theo
 
 ```text
 Hãy đọc AGENTS.md, docs/PROGRESS.md, docs/PLAN.md và docs/TEAM_SPLIT.md.
-Phiên này thực hiện P1.4 (người phụ trách: Blayy23) và/hoặc P2.1–P2.2 (người phụ trách: PeterWeeee):
+Phiên này thực hiện P1.4 (người phụ trách: Blayy23) và/hoặc P2.1–P2.2 (người phụ trách: Lypfy):
 1. Viết và chạy src/data/validate_splits.py để kiểm định 0% data leakage, không ảnh hỏng trong data/processed/roi/ và trích xuất bộ ảnh mẫu nhẹ vào web/sample_images/ (P1.4).
 2. Kiểm tra/cài đặt thư viện trong requirements.txt (OpenCV, scikit-image, scikit-learn, PyTorch) và triển khai src/preprocessing.py (P2.1) + src/augmentation.py không dùng Horizontal Flip (P2.2), kèm xuất hình minh họa vào docs/figures/.
 Nhớ kiểm chứng chạy thực tế đầy đủ trước khi tick [x] trong docs/PLAN.md và cập nhật docs/PROGRESS.md ở cuối phiên.

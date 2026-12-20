@@ -58,16 +58,16 @@
 
 ## Phase 2: Tiền xử lý Ảnh số (DIP), Augmentation An toàn & Classical Baseline
 
-- [ ] **P2.1 — Xây dựng module Tiền xử lý ảnh số (DIP Pipeline)**
-  - **Người phụ trách:** `PeterWeeee` (Nguyễn Trí Thái)
+- [ ] **P2.1 — Xây dựng module Tiền xử lý ảnh số nâng cao (DIP Enhancement Pipeline)**
+  - **Người phụ trách:** `Lypfy` (Nguyễn Thành Thắng)
   - **Đầu vào (Input):** Yêu cầu DIP trong `docs/YeuCau_DoAn_XuLyAnh.md` & `docs/Nhom08_DeCuong_TieuLuan.md`, ảnh ROI từ Phase 1.
-  - **Đầu ra (Output):** `src/preprocessing.py` (hỗ trợ cấu hình bật/tắt: Gaussian/Median Denoising, CLAHE trên kênh L của CIE Lab, Gamma Correction, Resize `64×64` / `224×224`, Normalize; các tiện ích HSV color mask, Morphology Opening/Closing, Canny Edge), hình minh họa `docs/figures/fig2_2_denoise_clahe.png` và `docs/figures/fig2_1_color_spaces.png`.
+  - **Đầu ra (Output):** `src/preprocessing.py` (hỗ trợ cấu hình bật/tắt: Gaussian/Median Denoising, CLAHE trên kênh L của CIE Lab, Gamma Correction, Resize `64×64` / `224×224`, Normalize), hình minh họa `docs/figures/fig2_2_denoise_clahe.png`.
   - **Tiêu chí hoàn thành (Definition of Done):**
     1. Chạy unit/smoke test trên ít nhất 10 ảnh ROI thật với đầy đủ 4 cấu hình tiền xử lý (Mức 0: Resize+Norm, Mức 1: +Denoise, Mức 2: +CLAHE, Mức 3: +Denoise+CLAHE) không lỗi, đúng shape & dtype.
     2. Xuất được hình so sánh trực quan trước/sau xử lý lưu trong `docs/figures/`.
 
 - [ ] **P2.2 — Xây dựng Pipeline Data Augmentation an toàn cho biển báo giao thông**
-  - **Người phụ trách:** `PeterWeeee` (Nguyễn Trí Thái)
+  - **Người phụ trách:** `Lypfy` (Nguyễn Thành Thắng)
   - **Đầu vào (Input):** Quy tắc cấm Horizontal Flip trong `AGENTS.md` và `docs/YeuCau_DoAn_XuLyAnh.md`.
   - **Đầu ra (Output):** `src/augmentation.py` (xoay góc nhỏ `±10°–15°`, Brightness/Contrast jitter, Motion Blur nhẹ, Gaussian Noise nhẹ, Shift/Scale/Perspective nhẹ — **KHÔNG** có Horizontal Flip), hình minh họa `docs/figures/fig3_3_safe_augmentation.png`.
   - **Tiêu chí hoàn thành (Definition of Done):**
@@ -93,17 +93,25 @@
   - **Tiêu chí hoàn thành (Definition of Done):**
     1. Chạy smoke test load 1 batch từ `train`, `val`, `test` với kích thước `64×64` và `224×224`, kiểm tra tensor shape, range giá trị, nhãn thuộc `[0, 51]` và không áp dụng augmentation lên `val`/`test`.
 
-- [ ] **P3.2 — Huấn luyện `Custom CNN` và `MobileNetV2` (Transfer Learning)**
+- [ ] **P3.2a — Xây dựng khung huấn luyện DL & huấn luyện `Custom CNN`**
   - **Người phụ trách:** `PeterWeeee` (Nguyễn Trí Thái)
   - **Đầu vào (Input):** `src/dataset.py` (`P3.1`).
-  - **Đầu ra (Output):** `src/models.py` (định nghĩa `CustomCNN`, `MobileNetV2`, `ResNet18`), `src/train_dl.py` (hỗ trợ CLI flags `--model`, `--preprocess-level`, `--epochs`, `--batch-size`, `--lr`, lưu best checkpoint theo Val Macro F1 và lịch sử loss/acc `.json`), trọng số cục bộ `models/custom_cnn_best.pth` & `models/mobilenetv2_best.pth` (gitignored), log kết quả vào `docs/EXPERIMENTS.md`.
+  - **Đầu ra (Output):** `src/models.py` (định nghĩa `CustomCNN`, `MobileNetV2`, `ResNet18`), `src/train_dl.py` (hỗ trợ CLI flags `--model`, `--preprocess-level`, `--epochs`, `--batch-size`, `--lr`, lưu best checkpoint theo Val Macro F1 và lịch sử loss/acc `.json`), trọng số cục bộ `models/custom_cnn_best.pth` (gitignored), log kết quả `EXP-002` vào `docs/EXPERIMENTS.md`.
   - **Tiêu chí hoàn thành (Definition of Done):**
-    1. Huấn luyện hoàn tất cả `Custom CNN` và `MobileNetV2`, lưu file lịch sử `loss/accuracy` từng epoch (`logs/` hoặc `docs/figures/history_*.json`).
-    2. Cập nhật đầy đủ siêu tham số (`Epoch`, `Batch size`, `Optimizer`, `LR`, `Loss`) và chỉ số thực tế vào `docs/EXPERIMENTS.md`.
+    1. Hoàn thiện `src/models.py` & `src/train_dl.py` dùng chung cho cả 3 kiến trúc (`CustomCNN`, `MobileNetV2`, `ResNet18`).
+    2. Huấn luyện hoàn tất `Custom CNN`, lưu lịch sử `loss/accuracy` từng epoch và cập nhật đầy đủ siêu tham số + chỉ số thực tế vào `docs/EXPERIMENTS.md`.
+
+- [ ] **P3.2b — Huấn luyện, tinh chỉnh & tối ưu tốc độ suy luận `MobileNetV2` (Transfer Learning)**
+  - **Người phụ trách:** `Lypfy` (Nguyễn Thành Thắng)
+  - **Đầu vào (Input):** `src/dataset.py` (`P3.1`), `src/models.py` & `src/train_dl.py` (`P3.2a`).
+  - **Đầu ra (Output):** Trọng số cục bộ `models/mobilenetv2_best.pth` (gitignored), lịch sử huấn luyện `loss/accuracy` từng epoch, benchmark độ trễ suy luận (`ms/ảnh` trên CPU cho Web Demo & Camera giả lập), log kết quả `EXP-003` vào `docs/EXPERIMENTS.md`.
+  - **Tiêu chí hoàn thành (Definition of Done):**
+    1. Huấn luyện hoàn tất `MobileNetV2` (Transfer Learning), lưu checkpoint tốt nhất theo Val Macro F1 và lịch sử huấn luyện `.json`.
+    2. Đo tốc độ suy luận thực tế và cập nhật đầy đủ siêu tham số + chỉ số vào `docs/EXPERIMENTS.md`.
 
 - [ ] **P3.3 — Huấn luyện đối chứng `ResNet18` & Thí nghiệm Ablation so sánh tiền xử lý (Mức 0 → Mức 3)**
   - **Người phụ trách:** `Blayy23` (Nguyễn Tất Độ)
-  - **Đầu vào (Input):** `src/train_dl.py` & `src/models.py` (`P3.2`).
+  - **Đầu vào (Input):** `src/train_dl.py` & `src/models.py` (`P3.2a`).
   - **Đầu ra (Output):** Trọng số cục bộ `models/resnet18_best.pth` và các checkpoint ablation (gitignored), lịch sử huấn luyện từng lần chạy, bảng kết quả ablation Mức 0 (Raw Resize) vs Mức 1 (+Denoise) vs Mức 2 (+CLAHE) vs Mức 3 (+Denoise+CLAHE+Safe Aug) ghi đầy đủ vào `docs/EXPERIMENTS.md`.
   - **Tiêu chí hoàn thành (Definition of Done):**
     1. Hoàn tất chạy thực tế tối thiểu 4 cấu hình tiền xử lý trên cùng một kiến trúc cố định (cùng seed & split) + 1 lần chạy `ResNet18`.
@@ -155,16 +163,17 @@
     1. Chạy ứng dụng web cục bộ không lỗi; người dùng upload được ảnh `.jpg`/`.png` hoặc chọn ảnh mẫu có sẵn.
     2. Cho phép bật/tắt các bước tiền xử lý (Denoise, CLAHE, HSV Mask, Canny) và hiển thị song song Ảnh gốc ↔ Ảnh sau xử lý ↔ Nhãn tiếng Việt, mã QCVN, nhóm biển báo, biểu đồ Top-3/Top-5 confidence.
 
-- [ ] **P5.2 — Xây dựng Module Khoanh vùng Ứng viên ROI cho Ảnh Toàn cảnh / Khung hình Camera**
-  - **Người phụ trách:** `Lypfy` (Nguyễn Thành Thắng)
-  - **Đầu vào (Input):** `src/preprocessing.py` (HSV color mask đỏ/xanh/vàng + Morphology Opening/Closing + Canny Edge/Contours) hoặc detector ROI nhẹ.
-  - **Đầu ra (Output):** `src/roi_detector.py` (đầu vào khung hình đường phố → danh sách `(bbox, crop_img)` ứng viên biển báo, kèm ngưỡng diện tích & tỷ lệ khung hình), hình minh họa `docs/figures/fig2_3_canny_morphology.png`.
+- [ ] **P5.2 — Xây dựng Module Khoanh vùng Ứng viên ROI bằng DIP cổ điển (HSV + Morphology + Canny + Temporal Smoothing)**
+  - **Người phụ trách:** `PeterWeeee` (Nguyễn Trí Thái)
+  - **Đầu vào (Input):** Ảnh đường phố toàn cảnh `960×540` từ `data/raw/` / `web/sample_images/`, thuật toán phân đoạn màu HSV (đỏ/xanh/vàng), phép toán hình thái học (Opening/Closing) và phát hiện biên Canny/Contours.
+  - **Đầu ra (Output):** `src/roi_detector.py` (đầu vào khung hình đường phố → danh sách `(bbox, crop_img)` ứng viên biển báo, kèm ngưỡng diện tích, tỷ lệ khung hình & bộ làm mượt khung hình `Temporal Smoothing`), hình minh họa `docs/figures/fig2_1_color_spaces.png` và `docs/figures/fig2_3_canny_morphology.png`.
   - **Tiêu chí hoàn thành (Definition of Done):**
-    1. Chạy kiểm thử trên tập ảnh toàn cảnh `960×540` khoanh được vùng biển báo và truyền trực tiếp sang `src/inference.py` không lỗi; có đo thử `IoU` hoặc tỷ lệ phát hiện ứng viên trên tập mẫu nếu đưa vào báo cáo.
+    1. Chạy kiểm thử trên tập ảnh toàn cảnh `960×540` khoanh được vùng biển báo và truyền trực tiếp sang `src/inference.py` không lỗi; có đo thử `IoU` hoặc tỷ lệ phát hiện ứng viên trên tập mẫu để đưa vào báo cáo.
+    2. Xuất đầy đủ hình minh họa chuyển đổi không gian màu HSV (`fig2_1_color_spaces.png`) và Canny + Morphology (`fig2_3_canny_morphology.png`).
 
 - [ ] **P5.3 — Xây dựng Chế độ 2: Camera Xe máy / Xe hơi Giả lập (Extension)**
   - **Người phụ trách:** `Lypfy` (Nguyễn Thành Thắng)
-  - **Đầu vào (Input):** `src/roi_detector.py` (`P5.2`), `src/inference.py` (`P4.4`), `web/app.py` (`P5.1`).
+  - **Đầu vào (Input):** `src/roi_detector.py` (`P5.2` của `PeterWeeee`), `src/inference.py` (`P4.4`), `web/app.py` (`P5.1`).
   - **Đầu ra (Output):** Tab/Chế độ **Camera xe máy / xe hơi giả lập** tích hợp trong `web/app.py` (hỗ trợ upload video `.mp4` hoặc phát chuỗi ảnh đường phố mẫu liên tiếp + tùy chọn webcam), có vẽ bounding box, nhãn tiếng Việt, thanh cảnh báo (ví dụ *"Cảnh báo: Cấm rẽ trái (96.4%)"*), hiển thị FPS thực tế và bộ làm mượt khung hình (`Temporal Smoothing`).
   - **Tiêu chí hoàn thành (Definition of Done):**
     1. Chạy giả lập mượt trên chuỗi ảnh/video mẫu, hiển thị trực tiếp FPS, bounding box và cảnh báo biển báo theo từng khung hình mà không crash.
@@ -181,29 +190,29 @@
 
 ## Phase 6: Tổng hợp Số liệu, Hình ảnh & Hoàn thiện Báo cáo Khoa học (≥ 40 trang, Chuẩn IEEE)
 
-- [ ] **P6.1 — Soạn thảo phần báo cáo của `PeterWeeee` (Ch. 2.1–2.2, Ch. 3, Ch. 4 phần DIP/DL & Pseudo-code)**
+- [ ] **P6.1 — Soạn thảo phần báo cáo của `PeterWeeee` (Ch. 2.3, Ch. 3, Ch. 4 phần `Custom CNN` / ROI Detector & Pseudo-code)**
   - **Người phụ trách:** `PeterWeeee` (Nguyễn Trí Thái)
-  - **Đầu vào (Input):** Kết quả Phase 1–3, hình ảnh trong `docs/figures/`, đề cương `docs/Nhom08_DeCuong_TieuLuan.md`.
-  - **Đầu ra (Output):** Bản thảo các chương phụ trách (~14–15 trang), đầy đủ hình minh họa pipeline tiền xử lý, biểu đồ phân bố 52 lớp, pseudo-code chuẩn cho tiền xử lý & nhận dạng.
+  - **Đầu vào (Input):** Kết quả Phase 1, `P3.1–P3.2a`, `P5.2`, hình ảnh trong `docs/figures/`, đề cương `docs/Nhom08_DeCuong_TieuLuan.md`.
+  - **Đầu ra (Output):** Bản thảo các chương phụ trách (~13–14 trang), đầy đủ lý thuyết phân đoạn HSV/Hình thái học/Canny (Ch. 2.3), thống kê phân bố 52 lớp & Crop ROI (Ch. 3), kiến trúc `Custom CNN` + thuật toán ROI Detector + Temporal Smoothing & Pseudo-code (Ch. 4).
   - **Tiêu chí hoàn thành (Definition of Done):**
     1. Đủ toàn bộ mục con theo đề cương, mọi số liệu dataset/siêu tham số khớp 100% với kết quả chạy thực tế.
 
-- [ ] **P6.2 — Soạn thảo phần báo cáo của `Blayy23` (Ch. 2.3–2.4, Ch. 4 Classical, Toàn bộ Ch. 5 Thí nghiệm & Phân tích lỗi)**
+- [ ] **P6.2 — Soạn thảo phần báo cáo của `Blayy23` (Ch. 2.4, Ch. 4 `HOG+SVM` & `ResNet18`, Toàn bộ Ch. 5 Thí nghiệm & Phân tích lỗi)**
   - **Người phụ trách:** `Blayy23` (Nguyễn Tất Độ)
   - **Đầu vào (Input):** `docs/EXPERIMENTS.md`, `docs/ERROR_ANALYSIS.md`, biểu đồ & bảng từ Phase 4.
-  - **Đầu ra (Output):** Bản thảo các chương phụ trách (~14–15 trang), đầy đủ bảng so sánh tiền xử lý, bảng so sánh mô hình, biểu đồ `loss`/`accuracy`, Confusion Matrix, minh họa ảnh đúng/sai và trả lời đủ 4 ý phân tích lỗi bắt buộc.
+  - **Đầu ra (Output):** Bản thảo các chương phụ trách (~14 trang), đầy đủ lý thuyết HOG/SVM/CNN-ResNet (Ch. 2.4), thiết kế `HOG+SVM` & `ResNet18` + bảng siêu tham số (Ch. 4), toàn bộ Ch. 5 (bảng Ablation tiền xử lý, so sánh 4 mô hình, biểu đồ `loss`/`accuracy`, Confusion Matrix, minh họa đúng/sai và trả lời đủ 4 ý phân tích lỗi bắt buộc).
   - **Tiêu chí hoàn thành (Definition of Done):**
     1. Mọi con số trong Chương 5 khớp tuyệt đối với `docs/EXPERIMENTS.md`, không có ô nào còn `*[Kết quả TN]*`.
 
-- [ ] **P6.3 — Soạn thảo phần báo cáo của `Lypfy` (Mở đầu, Ch. 1, Ch. 6 Demo, Ch. 7 Kết luận, Ch. 8 IEEE & Phụ lục)**
+- [ ] **P6.3 — Soạn thảo phần báo cáo của `Lypfy` (Mở đầu, Ch. 1, Ch. 2.1–2.2, Ch. 3 Safe Aug, Ch. 4 DIP/`MobileNetV2`, Ch. 6–8 & Phụ lục)**
   - **Người phụ trách:** `Lypfy` (Nguyễn Thành Thắng)
-  - **Đầu vào (Input):** Ảnh chụp & kiểm thử Web Demo (`P5.4`), bảng phân công `docs/TEAM_SPLIT.md`, danh mục tài liệu tham khảo IEEE.
-  - **Đầu ra (Output):** Bản thảo các phần phụ trách (~13–14 trang) + Phụ lục (Link GitHub, Bảng 52 lớp, Mã nguồn tiêu biểu).
+  - **Đầu vào (Input):** Kết quả `P2.1–P2.2`, `P3.2b`, ảnh chụp & kiểm thử Web Demo (`P5.4`), bảng phân công `docs/TEAM_SPLIT.md`, danh mục tài liệu tham khảo IEEE.
+  - **Đầu ra (Output):** Bản thảo các phần phụ trách (~13–14 trang) gồm Mở đầu, Ch. 1, Ch. 2.1–2.2 (Không gian màu, lọc nhiễu, Lab-CLAHE), Ch. 3 phần Safe Augmentation, Ch. 4 (Pipeline DIP nâng cao & `MobileNetV2`), Ch. 6 (Web Demo + Camera giả lập), Ch. 7 (Kết luận), Ch. 8 (IEEE) & Phụ lục.
   - **Tiêu chí hoàn thành (Definition of Done):**
     1. Chương 6 có ảnh chụp thật cả 2 chế độ (Upload + Camera giả lập); Chương 8 trích dẫn đúng chuẩn IEEE và khớp với mọi trích dẫn `[1]..[n]` trong thân bài.
 
 - [ ] **P6.4 — Ghép báo cáo hoàn chỉnh (`.docx` / `.pdf`) & Nghiệm thu tiêu chuẩn nộp bài**
-  - **Người phụ trách:** `Lypfy` (Nguyễn Thành Thắng) — *phối hợp review cùng `PeterWeeee` và `Blayy23`*
+  - **Người phụ trách:** Đồng phụ trách `PeterWeeee` (Nguyễn Trí Thái — chuẩn hóa định dạng kỹ thuật/hình/bảng) & `Lypfy` (Nguyễn Thành Thắng — mục lục/IEEE/phụ lục) — *phối hợp review cùng `Blayy23`*
   - **Đầu vào (Input):** Toàn bộ 8 chương từ `P6.1`, `P6.2`, `P6.3`.
   - **Đầu ra (Output):** Tệp báo cáo cuối cùng (định dạng chuẩn trường theo mẫu môn học) và bản kiểm tra nghiệm thu.
   - **Tiêu chí hoàn thành (Definition of Done):**

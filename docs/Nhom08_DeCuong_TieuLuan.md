@@ -27,9 +27,9 @@ BỘ GIÁO DỤC VÀ ĐÀO TẠO
 
 | STT | Họ và Tên | MSSV | Vai trò dự kiến |
 | :--- | :--- | :--- | :--- |
-| 1 | Nguyễn Trí Thái | 24110330 | Xử lý dữ liệu, Tiền xử lý ảnh, Mô hình CNN/Deep Learning |
-| 2 | Nguyễn Tất Độ | 24110200 | Đặc trưng cổ điển (HOG + SVM), Đánh giá & Phân tích lỗi |
-| 3 | Nguyễn Thành Thắng | 24110332 | Web Demo upload ảnh, Mô-đun Camera giả lập, Tổng hợp báo cáo |
+| 1 | Nguyễn Trí Thái | 24110330 | Dữ liệu 52 lớp, DIP Phân đoạn/Hình học (HSV+Morphology+Canny ROI Detector), `Custom CNN` |
+| 2 | Nguyễn Tất Độ | 24110200 | Đặc trưng cổ điển (`HOG+HSV+SVM`), `ResNet18` & Ablation DIP, Đánh giá & Phân tích lỗi |
+| 3 | Nguyễn Thành Thắng | 24110332 | DIP Nâng cao chất lượng (Denoise/CLAHE/Safe Aug), `MobileNetV2`, Web Demo & Camera giả lập |
 
 ---
 
