@@ -1,0 +1,29 @@
+{
+  "seed": 42,
+  "val_ratio_target": 0.15,
+  "padding_ratio": 0.08,
+  "min_size_px": 12,
+  "splits": {
+    "train": {
+      "num_images": 2169,
+      "num_rois_kept": 5369,
+      "num_rois_filtered_small": 296,
+      "num_classes_present": 52
+    },
+    "val": {
+      "num_images": 383,
+      "num_rois_kept": 976,
+      "num_rois_filtered_small": 48,
+      "num_classes_present": 52
+    },
+    "test": {
+      "num_images": 639,
+      "num_rois_kept": 1559,
+      "num_rois_filtered_small": 86,
+      "num_classes_present": 52
+    }
+  },
+  "total_images_used": 3191,
+  "total_rois_kept": 7904,
+  "total_rois_filtered_small": 430
+}

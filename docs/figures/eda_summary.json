@@ -1,0 +1,101 @@
+{
+  "total_images": 3216,
+  "labeled_images": 3191,
+  "empty_label_images": 25,
+  "num_classes": 52,
+  "total_boxes": 8334,
+  "avg_boxes_per_labeled_image": 2.612,
+  "max_boxes_in_single_image": 12,
+  "image_resolutions": {
+    "960x540": 2364,
+    "1920x1080": 813,
+    "540x960": 39
+  },
+  "roi_width_px": {
+    "min": 6.0,
+    "p10": 16.32,
+    "median": 34.0,
+    "mean": 46.14,
+    "p90": 89.0,
+    "max": 400.0
+  },
+  "roi_height_px": {
+    "min": 5.0,
+    "p10": 16.0,
+    "median": 33.45,
+    "mean": 44.49,
+    "p90": 87.0,
+    "max": 475.0
+  },
+  "small_boxes_lt_12px": 430,
+  "most_frequent_class": {
+    "class_id": 10,
+    "code": "P.130",
+    "name_vie": "Cấm dừng và đỗ xe",
+    "name_en": "No Stopping and No Parking",
+    "group": "Biển báo cấm (P/B)",
+    "box_count": 1071,
+    "image_count": 1030,
+    "pct_of_boxes": 12.851,
+    "is_rare_lt20": false
+  },
+  "least_frequent_class": {
+    "class_id": 44,
+    "code": "W.233",
+    "name_vie": "Nguy hiểm khác",
+    "name_en": "Other Danger",
+    "group": "Biển nguy hiểm (W)",
+    "box_count": 3,
+    "image_count": 3,
+    "pct_of_boxes": 0.036,
+    "is_rare_lt20": true
+  },
+  "imbalance_ratio_max_to_min": 357.0,
+  "num_rare_classes_lt20": 5,
+  "rare_classes_lt20": [
+    {
+      "class_id": 33,
+      "code": "W.202b",
+      "name_vie": "Nhiều chỗ ngoặt nguy hiểm liên tiếp, chỗ đầu tiên sang phải",
+      "box_count": 19
+    },
+    {
+      "class_id": 47,
+      "code": "P.124b1",
+      "name_vie": "Cấm ô tô quay đầu xe (được rẽ trái)",
+      "box_count": 16
+    },
+    {
+      "class_id": 21,
+      "code": "W.203b",
+      "name_vie": "Đường bị thu hẹp về phía trái",
+      "box_count": 11
+    },
+    {
+      "class_id": 51,
+      "code": "W.246c",
+      "name_vie": "Chú ý chướng ngại vật – vòng tránh sang bên phải",
+      "box_count": 5
+    },
+    {
+      "class_id": 44,
+      "code": "W.233",
+      "name_vie": "Nguy hiểm khác",
+      "box_count": 3
+    }
+  ],
+  "qcvn_group_class_counts": {
+    "Biển nguy hiểm (W)": 18,
+    "Biển báo cấm (P/B)": 23,
+    "Biển hiệu lệnh (R)": 4,
+    "Biển chỉ dẫn (I)": 3,
+    "Biển phụ & Khác (S/Camera)": 4
+  },
+  "qcvn_group_box_counts": {
+    "Biển nguy hiểm (W)": 1727,
+    "Biển báo cấm (P/B)": 5147,
+    "Biển hiệu lệnh (R)": 798,
+    "Biển chỉ dẫn (I)": 434,
+    "Biển phụ & Khác (S/Camera)": 228
+  }
+}

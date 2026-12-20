@@ -21,7 +21,7 @@
 
 ## Phase 1: Chuẩn bị Dữ liệu, Thống kê 52 Lớp, Crop ROI & Chia Tập
 
-- [ ] **P1.1 — Giải nén & kiểm tra tính toàn vẹn bộ dữ liệu gốc**
+- [x] **P1.1 — Giải nén & kiểm tra tính toàn vẹn bộ dữ liệu gốc**
   - **Người phụ trách:** `PeterWeeee` (Nguyễn Trí Thái)
   - **Đầu vào (Input):** Tệp nén `archive` (Kaggle `maitam/vietnamese-traffic-signs`), [`data/README.md`](../data/README.md).
   - **Đầu ra (Output):** Thư mục cục bộ `data/raw/` (gitignored) chứa `images/`, `labels/`, `classes.txt`, `classes_en.txt`, `classes_vie.txt`, `split_dataset/train_files.txt`, `split_dataset/test_files.txt`; script kiểm tra `src/data/verify_raw.py`.
@@ -29,7 +29,7 @@
     1. Chạy `python src/data/verify_raw.py` thành công (exit code `0`), xác nhận số lượng ảnh `.jpg`, tệp nhãn `.txt`, `52` lớp trong cả 3 file `classes*.txt` và các file trong `split_dataset/`.
     2. Chạy `git status` xác nhận `data/raw/` không bị track bởi Git.
 
-- [ ] **P1.2 — Khám phá dữ liệu (EDA) & thống kê phân bố 52 lớp**
+- [x] **P1.2 — Khám phá dữ liệu (EDA) & thống kê phân bố 52 lớp**
   - **Người phụ trách:** `PeterWeeee` (Nguyễn Trí Thái)
   - **Đầu vào (Input):** Dữ liệu trong `data/raw/` đã xác minh ở `P1.1`.
   - **Đầu ra (Output):** `src/data/eda.py`, `notebooks/01_eda_52_classes.ipynb`, bảng thống kê `docs/figures/class_distribution.csv`, biểu đồ phân bố 52 lớp `docs/figures/fig3_1_class_distribution.png`, lưới ảnh mẫu `docs/figures/fig1_1_sample_signs.png`.
@@ -37,7 +37,7 @@
     1. Script chạy thành công, in chính xác tổng số ảnh, số ảnh không nhãn, tổng số ROI bounding box, kích thước ảnh (`width × height`), phân bố kích thước ROI (min/median/max) và số mẫu từng lớp trong 52 lớp (nhận diện rõ các lớp hiếm `< 20` mẫu).
     2. Các tệp biểu đồ/CSV sinh ra tồn tại, đọc được và không rỗng.
 
-- [ ] **P1.3 — Crop ROI từ nhãn YOLO & chia tập `train / val / test` chống rò rỉ dữ liệu**
+- [x] **P1.3 — Crop ROI từ nhãn YOLO & chia tập `train / val / test` chống rò rỉ dữ liệu**
   - **Người phụ trách:** `PeterWeeee` (Nguyễn Trí Thái)
   - **Đầu vào (Input):** `data/raw/images/`, `data/raw/labels/`, `data/raw/split_dataset/train_files.txt` & `test_files.txt`.
   - **Đầu ra (Output):** `src/data/prepare_roi.py`, thư mục ảnh ROI đã crop `data/processed/roi/{train,val,test}/<class_id>/*.jpg` (gitignored), tệp metadata `data/processed/splits_metadata.csv` và báo cáo thống kê split `docs/figures/split_summary.json`, hình minh họa quy trình crop `docs/figures/fig3_2_crop_roi_pipeline.png`.
