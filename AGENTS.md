@@ -71,8 +71,8 @@ Trước khi lập kế hoạch hoặc sửa bất kỳ tệp nào, AI Agent **p
 - **Cấm** dùng Gmail cá nhân hoặc email trường học cá nhân trong cấu hình commit của repo này.
 - Danh sách định danh chính thức của Nhóm 08 (chi tiết xem [`docs/TEAM_SPLIT.md`](docs/TEAM_SPLIT.md)):
   - `PeterWeeee` — `204446363+PeterWeeee@users.noreply.github.com` (Nguyễn Trí Thái)
-  - `Blayy23` — `Blayy23@users.noreply.github.com` (Nguyễn Tất Độ)
-  - `Lypfy` — `Lypfy@users.noreply.github.com` (Nguyễn Thành Thắng)
+  - `Blayy23` — `203657166+Blayy23@users.noreply.github.com` (Nguyễn Tất Độ)
+  - `Lypfy` — `211323484+Lypfy@users.noreply.github.com` (Nguyễn Thành Thắng)
 
 ### 5.2. Đổi người commit cục bộ theo Task phụ trách
 Trước khi commit một Task trong `docs/PLAN.md`, kiểm tra cột **Người phụ trách** và thiết lập cục bộ trong repo (chỉ ảnh hưởng repo này, không sửa `--global`):
@@ -89,7 +89,7 @@ git config user.name; git config user.email
 Hoặc ghi đè trực tiếp trong từng lệnh commit bằng `--author`:
 
 ```powershell
-git commit --author="Blayy23 <Blayy23@users.noreply.github.com>" -m "feat(classical): add HOG+HSV feature extraction and SVM baseline"
+git commit --author="Blayy23 <203657166+Blayy23@users.noreply.github.com>" -m "feat(classical): add HOG+HSV feature extraction and SVM baseline"
 ```
 
 ### 5.3. Quy tắc Commit theo Mốc (Checkpoint Commits)

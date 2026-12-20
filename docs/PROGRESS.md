@@ -32,8 +32,8 @@
 1. **Nguồn chân lý (Single Source of Truth):** `docs/YeuCau_DoAn_XuLyAnh.md` (5 trụ cột chấm điểm) và `docs/Nhom08_DeCuong_TieuLuan.md` (đề cương 8 chương, tối thiểu 40 trang, trích dẫn chuẩn IEEE).
 2. **Nhân sự Nhóm 08 (3 thành viên, phân công cân bằng cả khối lượng lẫn chiều sâu thuật toán DIP + ML/DL — cập nhật `2026-12-20`):**
    - `PeterWeeee` (`204446363+PeterWeeee@users.noreply.github.com`) — Nguyễn Trí Thái (`24110330`): Data 52 lớp (`P1.1–P1.3`), DIP Phân đoạn/Hình học (`HSV + Morphology + Canny` ROI Detector + Temporal Smoothing — `P5.2`), PyTorch Dataset/Khung Train & `Custom CNN` (`P3.1`, `P3.2a`).
-   - `Blayy23` (`Blayy23@users.noreply.github.com` — *cần bổ sung `<id>+`*) — Nguyễn Tất Độ (`24110200`): Kiểm định split & ảnh mẫu (`P1.4`), `HOG + HSV + SVM` (`P2.3`), `ResNet18` + Ablation DIP (`P3.3`), Evaluation & Error Analysis (`P4.1–P4.3`).
-   - `Lypfy` (`Lypfy@users.noreply.github.com` — *cần bổ sung `<id>+`*) — Nguyễn Thành Thắng (`24110332`): DIP Nâng cao chất lượng (Denoise/Lab-CLAHE & Safe Augmentation — `P2.1`, `P2.2`), `MobileNetV2` (`P3.2b`), Inference Engine & Web Demo Upload + Camera giả lập (`P4.4`, `P5.1`, `P5.3`, `P5.4`).
+   - `Blayy23` (`203657166+Blayy23@users.noreply.github.com`) — Nguyễn Tất Độ (`24110200`): Kiểm định split & ảnh mẫu (`P1.4`), `HOG + HSV + SVM` (`P2.3`), `ResNet18` + Ablation DIP (`P3.3`), Evaluation & Error Analysis (`P4.1–P4.3`).
+   - `Lypfy` (`211323484+Lypfy@users.noreply.github.com`) — Nguyễn Thành Thắng (`24110332`): DIP Nâng cao chất lượng (Denoise/Lab-CLAHE & Safe Augmentation — `P2.1`, `P2.2`), `MobileNetV2` (`P3.2b`), Inference Engine & Web Demo Upload + Camera giả lập (`P4.4`, `P5.1`, `P5.3`, `P5.4`).
 3. **Thông số chuẩn hóa ROI đã chốt (`P1.3`):** `seed=42`, `val_ratio=0.15` (tách ở mức `image_id` theo lớp hiếm nhất trong ảnh), `padding=8%`, `min_size=12px`. Toàn bộ 3 tập `train/val/test` đều có đủ `52/52` lớp.
 4. **Luật đặc thù bài toán biển báo:** Cấm dùng Horizontal Flip; không commit `data/raw/`, `data/processed/`, `models/*.pt|*.pth|*.joblib`; mọi số liệu trong `docs/EXPERIMENTS.md` và báo cáo phải lấy từ kết quả chạy thực tế.
 
@@ -42,7 +42,6 @@
 ## 3. Vấn đề / Lưu ý Hiện có (Open Issues & Notes)
 
 - **Môi trường Python cho Phase 2–5:** Python hệ thống hiện tại (`3.13.5`) đã có `numpy`, `pillow`, `matplotlib`, nhưng **chưa cài** `opencv-python`, `scikit-image`, `scikit-learn`, `torch`, `torchvision`, `streamlit`. Cần tạo `.venv` và cài `requirements.txt` khi bắt đầu Phase 2.
-- **GitHub Noreply Email có ID cho `Blayy23` và `Lypfy`:** Cần bổ sung mã `<id>+` tương ứng vào `docs/TEAM_SPLIT.md` trước khi commit các task của hai thành viên này (`P1.4`, `P2.3`, `P4.4`, `P5.1`...).
 - **Lớp cực hiếm trong 52 lớp:** Dù cả `train`, `val` và `test` đều có đủ `52/52` lớp, các lớp `W.233` (3 mẫu) và `W.246c` (5 mẫu) có số mẫu rất ít → bắt buộc dùng **Weighted CrossEntropy / WeightedRandomSampler** và **Safe Data Augmentation** ở Phase 2–3, đồng thời báo cáo cả **Macro F1** và **Weighted F1**.
 
 ---
